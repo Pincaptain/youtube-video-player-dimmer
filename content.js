@@ -44,7 +44,7 @@ const STYLE = `
   }
   #${PANEL_ID} {
     position: absolute;
-    bottom: calc(100% + 8px);
+    bottom: calc(100% + 24px);
     right: 0;
     background: rgba(28, 28, 28, 0.95);
     border-radius: 4px;
