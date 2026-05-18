@@ -12,11 +12,11 @@ Refresh YouTube. Moon icon shows up next to the CC / settings buttons.
 
 ## Use
 
-Click the moon, drag the slider. 0–90%. Dims just the video, not the controls.
+Click the moon, drag the slider. 0–100%. Dims just the video, not the controls.
 
 Setting saves and syncs across tabs.
 
 ## Files
 
 - `manifest.json` — MV3 manifest
-- `content.js` — does everything: injects the button, the slider, the overlay
+- `content.js` — does everything: injects the button, the slider, dims the video

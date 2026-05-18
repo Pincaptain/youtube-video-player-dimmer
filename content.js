@@ -1,4 +1,3 @@
-const OVERLAY_ID = "yt-dimmer-overlay";
 const WRAPPER_ID = "yt-dimmer-wrapper";
 const BUTTON_ID = "yt-dimmer-button";
 const PANEL_ID = "yt-dimmer-panel";
@@ -6,14 +5,8 @@ const PANEL_ID = "yt-dimmer-panel";
 let currentLevel = 0;
 
 const STYLE = `
-  .${OVERLAY_ID} {
-    position: absolute;
-    inset: 0;
-    background: #000;
-    opacity: 0;
-    pointer-events: none;
-    z-index: 10;
-    transition: opacity 120ms linear;
+  video.yt-dimmer-target {
+    transition: filter 120ms linear;
   }
   #${WRAPPER_ID} {
     position: relative;
@@ -80,26 +73,18 @@ function injectStyle() {
   document.head.appendChild(style);
 }
 
-function ensureOverlay(player) {
-  let overlay = player.querySelector(`.${OVERLAY_ID}`);
-  if (!overlay) {
-    overlay = document.createElement("div");
-    overlay.className = OVERLAY_ID;
-    if (getComputedStyle(player).position === "static") {
-      player.style.position = "relative";
-    }
-    player.insertBefore(overlay, player.firstChild);
-  }
-  return overlay;
-}
-
 function applyDim(level) {
-  const opacity = Math.max(0, Math.min(0.9, Number(level) || 0));
+  const dim = Math.max(0, Math.min(1, Number(level) || 0));
+  const brightness = 1 - dim;
   document
-    .querySelectorAll(".html5-video-player, #movie_player, ytd-player")
-    .forEach((p) => {
-      ensureOverlay(p).style.opacity = String(opacity);
+    .querySelectorAll(".html5-video-player video, #movie_player video")
+    .forEach((v) => {
+      v.classList.add("yt-dimmer-target");
+      v.style.filter = `brightness(${brightness})`;
     });
+
+  // Clean up any leftover overlay nodes from previous versions of the extension.
+  document.querySelectorAll(".yt-dimmer-overlay").forEach((el) => el.remove());
 }
 
 function updatePanelUI(wrapper) {
@@ -131,7 +116,7 @@ function buildWrapper() {
   panel.id = PANEL_ID;
   panel.innerHTML = `
     <span>Dim</span>
-    <input type="range" min="0" max="90" step="1" value="0" />
+    <input type="range" min="0" max="100" step="1" value="0" />
     <span class="yt-dimmer-value">0%</span>
   `;
 
