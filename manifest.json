@@ -5,10 +5,6 @@
   "description": "Dim the YouTube video player with an adjustable slider.",
   "permissions": ["storage"],
   "host_permissions": ["*://*.youtube.com/*"],
-  "action": {
-    "default_popup": "popup.html",
-    "default_title": "YouTube Dimmer"
-  },
   "content_scripts": [
     {
       "matches": ["*://*.youtube.com/*"],
